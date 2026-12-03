@@ -1,0 +1,489 @@
+/* src/admin/pages/Settings/Settings.css */
+
+/* ===== HEADER ===== */
+.settings-page {
+  animation: fadeIn 0.4s ease-out;
+  padding: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.settings-header-left h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.settings-header-left p {
+  color: #6c757d;
+  margin: 4px 0 0 0;
+  font-size: 15px;
+}
+
+.settings-header-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.save-success {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #22c55e;
+  font-weight: 600;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-out;
+  background: #f0fdf4;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #22c55e;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  border: none;
+  border-radius: 8px;
+  color: #1a1a2e;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(247, 151, 30, 0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1.5px solid #e9ecef;
+  border-radius: 8px;
+  color: #495057;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  border-color: #f7971e;
+  color: #f7971e;
+}
+
+/* ===== TABS ===== */
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f8f9fa;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6c757d;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-tab:hover {
+  color: #1a1a2e;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.settings-tab.active {
+  background: #fff;
+  color: #1a1a2e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tab-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== CONTENT ===== */
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.settings-section {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e9ecef;
+  padding: 28px 32px;
+}
+
+.settings-section-header {
+  margin-bottom: 24px;
+}
+
+.settings-section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.settings-section-header p {
+  font-size: 14px;
+  color: #6c757d;
+  margin: 4px 0 0 0;
+}
+
+/* ===== FIELDS ===== */
+.settings-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.settings-input {
+  padding: 10px 14px;
+  border: 1.5px solid #e9ecef;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #f8f9fa;
+  color: #1a1a2e;
+  font-family: inherit;
+}
+
+.settings-input:focus {
+  outline: none;
+  border-color: #f7971e;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.1);
+}
+
+.settings-select {
+  padding: 10px 14px;
+  border: 1.5px solid #e9ecef;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #f8f9fa;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.settings-select:focus {
+  outline: none;
+  border-color: #f7971e;
+}
+
+.settings-select-small {
+  padding: 8px 12px;
+  border: 1.5px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8f9fa;
+  color: #1a1a2e;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+/* ===== TOGGLES ===== */
+.settings-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.settings-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.settings-toggle:last-child {
+  border-bottom: none;
+}
+
+.settings-toggle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-toggle-label span {
+  font-size: 14px;
+  color: #495057;
+}
+
+.settings-toggle-label small {
+  font-size: 12px;
+  color: #adb5bd;
+}
+
+.toggle-switch {
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  background: #e9ecef;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.toggle-switch.active {
+  background: #f7971e;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-switch.active .toggle-slider {
+  transform: translateX(22px);
+}
+
+/* ===== DANGER ZONE ===== */
+.settings-danger {
+  margin-top: 8px;
+}
+
+.danger-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid #ff6b6b;
+  padding: 24px 28px;
+}
+
+.danger-zone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.danger-icon {
+  color: #ff6b6b;
+  flex-shrink: 0;
+}
+
+.danger-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.danger-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin: 0;
+}
+
+.danger-info p {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 2px 0 0 0;
+}
+
+.danger-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #ff6b6b;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  background: #e55a5a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1.5px solid #ff6b6b;
+  border-radius: 10px;
+  color: #ff6b6b;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-danger-outline:hover {
+  background: #fff5f5;
+  border-color: #e55a5a;
+  color: #e55a5a;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .settings-section {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-header-right {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .settings-header-right button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .save-success {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .settings-tabs {
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .settings-tab {
+    justify-content: center;
+  }
+
+  .settings-section {
+    padding: 16px 18px;
+  }
+
+  .settings-toggle {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .settings-toggle-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .danger-zone {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .danger-actions {
+    width: 100%;
+  }
+
+  .danger-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-header-right button {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .settings-tab {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .settings-section {
+    padding: 14px 16px;
+  }
+
+  .settings-field {
+    gap: 4px;
+  }
+
+  .settings-input,
+  .settings-select {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}

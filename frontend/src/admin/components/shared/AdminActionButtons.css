@@ -1,0 +1,141 @@
+/* src/admin/components/ui/AdminActionButtons.css */
+/* Styles standardisés pour les boutons d'action dans les tableaux admin */
+
+.admin-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-start;
+}
+
+/* Bouton de base */
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  position: relative;
+}
+
+.action-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.action-button:focus-visible {
+  outline: 2px solid var(--color-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+/* Icônes avec couleurs standardisées */
+.action-icon {
+  transition: transform 0.2s ease;
+}
+
+/* Action Voir - Bleu */
+.action-view .action-icon {
+  color: #3b82f6; /* Bleu standard */
+}
+
+.action-view:hover .action-icon {
+  transform: scale(1.1);
+}
+
+/* Action Modifier - Orange */
+.action-edit .action-icon {
+  color: #f97316; /* Orange standard */
+}
+
+.action-edit:hover .action-icon {
+  transform: scale(1.1);
+}
+
+/* Action Supprimer - Rouge */
+.action-delete .action-icon {
+  color: #ef4444; /* Rouge standard */
+}
+
+.action-delete:hover .action-icon {
+  transform: scale(1.1);
+}
+
+/* Action Restaurer - Vert */
+.action-restore .action-icon {
+  color: #22c55e; /* Vert standard */
+}
+
+.action-restore:hover .action-icon {
+  transform: scale(1.1);
+}
+
+/* Variantes de taille */
+.admin-action-buttons.action-buttons-sm .action-button {
+  width: 32px;
+  height: 32px;
+}
+
+.admin-action-buttons.action-buttons-sm .action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.admin-action-buttons.action-buttons-lg .action-button {
+  width: 40px;
+  height: 40px;
+}
+
+.admin-action-buttons.action-buttons-lg .action-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Accessibilité - zone de clic confortable */
+@media (max-width: 768px) {
+  .admin-action-buttons .action-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .admin-action-buttons .action-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInAction {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-action-buttons .action-button {
+  animation: fadeInAction 0.2s ease-out;
+}
+
+.admin-action-buttons .action-button:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.admin-action-buttons .action-button:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+/* Support pour les thèmes sombres */
+@media (prefers-color-scheme: dark) {
+  /* Pas de background pour les thèmes sombres non plus */
+}
+

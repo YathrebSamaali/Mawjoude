@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+service_ai/venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# Build
+dist/
+build/
+
+# AI models and caches
+service_ai/saved_models/
+service_ai/models/*.pkl
+*.safetensors
+*.bin
+
+# Temporary files
+git-objects.txt

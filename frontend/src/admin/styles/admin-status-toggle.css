@@ -1,0 +1,18 @@
+.admin-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: auto;
+  padding: 0.1rem 0.15rem;
+  flex-wrap: nowrap;
+}
+
+.admin-status-cell .admin-status-switch {
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.admin-status-cell .admin-status-switch-wrapper {
+  display: inline-flex;
+  align-items: center;
+}

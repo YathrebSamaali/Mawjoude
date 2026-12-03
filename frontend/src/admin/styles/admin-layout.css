@@ -1,0 +1,386 @@
+/* src/admin/styles/admin-layout.css */
+
+@import './admin-variables.css';
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: linear-gradient(180deg, #0f172a 0%, #111827 45%, #1f2937 100%);
+  z-index: 1000;
+  transition: width 0.3s ease, min-width 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.admin-sidebar.collapsed {
+  width: var(--sidebar-width-collapsed);
+  min-width: var(--sidebar-width-collapsed);
+}
+
+.admin-sidebar .sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4) var(--spacing-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: var(--topbar-height);
+  flex-shrink: 0;
+}
+
+.admin-sidebar .sidebar-logo .logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--primary-gradient);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar .sidebar-logo .logo-text {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.admin-sidebar .sidebar-logo .logo-text h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.admin-sidebar .sidebar-logo .logo-text .badge {
+  font-size: 10px;
+  background: rgba(247, 151, 30, 0.2);
+  color: var(--primary-light);
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+}
+
+.admin-sidebar.collapsed .sidebar-logo .logo-text {
+  display: none;
+}
+
+.admin-sidebar .sidebar-nav {
+  flex: 1;
+  padding: var(--spacing-3);
+  overflow-y: auto;
+}
+
+.admin-sidebar .sidebar-nav::-webkit-scrollbar {
+  width: 3px;
+}
+
+.admin-sidebar .sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* ===== NAVIGATION ITEMS ===== */
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.nav-group-header:hover {
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-group-header .group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.nav-group-header .group-icon {
+  opacity: 0.6;
+}
+
+.nav-group-header.active {
+  color: var(--primary-light);
+}
+
+.nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-slow), opacity var(--transition-slow);
+  opacity: 0;
+  padding-left: 0;
+}
+
+.nav-items.open {
+  max-height: 600px;
+  opacity: 1;
+  padding-bottom: var(--spacing-2);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.nav-item:visited,
+.nav-item:link,
+.nav-item:any-link {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-item:hover {
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 45%, #1f2937 100%);
+}
+
+.nav-item.active:hover {
+  background: linear-gradient(180deg, #0f172a 0%, #111827 45%, #1f2937 100%);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--primary);
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-item .nav-item-icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.nav-item.active .nav-item-icon {
+  opacity: 1;
+}
+
+.nav-item .nav-item-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ===== MODE COLLAPSED ===== */
+.admin-sidebar.collapsed .nav-group-header .group-title span:last-child {
+  display: none;
+}
+
+.admin-sidebar.collapsed .nav-group-header .group-icon {
+  margin: 0 auto;
+}
+
+.admin-sidebar.collapsed .nav-group-header svg:last-child {
+  display: none;
+}
+
+.admin-sidebar.collapsed .nav-items {
+  padding-left: 0;
+  max-height: none;
+  opacity: 1;
+}
+
+.admin-sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: var(--spacing-2);
+}
+
+.admin-sidebar.collapsed .nav-item .nav-item-badge {
+  display: none;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--transition-slow);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar.collapsed ~ .admin-main {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+/* ============================================
+   TOP BAR - DÉPRÉCIÉ (Utiliser AdminTopBar.css à la place)
+   ============================================ */
+/* Ces styles ont été supprimés pour garantir une isolation complète.
+   La Top Bar Administration utilise désormais exclusivement AdminTopBar.css
+   avec des classes spécifiques préfixées par "admin-" pour éviter tout
+   conflit avec les styles utilisateur/visiteur.
+   
+   Référence : src/admin/components/layout/AdminTopBar.css
+*/
+
+/* ============================================
+   CONTENT
+   ============================================ */
+.admin-content {
+  flex: 1;
+  padding: var(--spacing-6);
+}
+
+.admin-content .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-6);
+  gap: var(--spacing-4);
+}
+
+.admin-content .page-header h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.admin-content .page-header p {
+  color: var(--gray-500);
+  margin: var(--spacing-1) 0 0;
+}
+
+.admin-content .page-header .page-actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main {
+    margin-left: 0 !important;
+  }
+
+  .admin-menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-topbar {
+    padding: 0 var(--spacing-4);
+  }
+
+  .admin-search {
+    max-width: 200px;
+  }
+
+  .admin-search .shortcut {
+    display: none;
+  }
+
+  .admin-content {
+    padding: var(--spacing-4);
+  }
+
+  .admin-content .page-header {
+    flex-direction: column;
+  }
+
+  .admin-content .page-header .page-actions {
+    width: 100%;
+  }
+
+  .admin-content .page-header .page-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .admin-profile .profile-info {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-search {
+    display: none;
+  }
+
+  .admin-topbar-right .btn-icon {
+    padding: var(--spacing-1);
+  }
+}

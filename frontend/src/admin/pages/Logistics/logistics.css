@@ -1,0 +1,26 @@
+.logistics-page { padding: 24px; }
+.logistics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+.logistics-stat, .logistics-panel { background: #fff; border: 1px solid #e7e5e4; border-radius: 10px; padding: 18px; box-shadow: 0 4px 14px rgba(28, 25, 23, .05); }
+.logistics-stat span { color: #78716c; font-size: 13px; }
+.logistics-stat strong { display: block; margin-top: 8px; color: #1c1917; font-size: 28px; }
+.logistics-panel { overflow-x: auto; }
+.logistics-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 12px; }
+.logistics-toolbar h2 { margin: 0; color: #292524; font-size: 18px; }
+.logistics-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.logistics-table th, .logistics-table td { padding: 13px 12px; border-bottom: 1px solid #f0eeec; text-align: left; vertical-align: middle; }
+.logistics-table th { color: #78716c; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.logistics-table td { color: #44403c; font-size: 14px; }
+.logistics-badge { display: inline-flex; border-radius: 999px; padding: 5px 9px; background: #f5f5f4; color: #57534e; font-size: 12px; font-weight: 700; }
+.logistics-badge.success { background: #dcfce7; color: #166534; }
+.logistics-badge.warning { background: #fef3c7; color: #92400e; }
+.logistics-badge.danger { background: #fee2e2; color: #991b1b; }
+.logistics-button { border: 0; border-radius: 7px; padding: 8px 11px; background: #ea580c; color: #fff; cursor: pointer; font-weight: 700; }
+.logistics-button.secondary { background: #e7e5e4; color: #44403c; }
+.logistics-button:disabled { cursor: wait; opacity: .55; }
+.logistics-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.logistics-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.logistics-form label { display: grid; gap: 5px; color: #57534e; font-size: 13px; font-weight: 700; }
+.logistics-form input, .logistics-form select { min-width: 180px; border: 1px solid #d6d3d1; border-radius: 7px; padding: 9px 10px; background: #fff; }
+.logistics-message { margin: 12px 0; padding: 10px 12px; border-radius: 7px; background: #fff7ed; color: #9a3412; }
+@media (max-width: 900px) { .logistics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .logistics-page { padding: 16px; } .logistics-grid { grid-template-columns: 1fr; } .logistics-toolbar { align-items: flex-start; flex-direction: column; } }

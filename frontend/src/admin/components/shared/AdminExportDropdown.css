@@ -1,0 +1,93 @@
+/* src/admin/components/ui/AdminExportDropdown.css */
+.admin-export-dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 100;
+}
+
+.export-chevron {
+  color: #6c757d;
+  transition: transform 0.2s ease;
+}
+
+.export-chevron.open {
+  transform: rotate(180deg);
+}
+
+.export-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  padding: 4px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.export-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.export-menu-item:hover {
+  background: #f8f9fa;
+}
+
+.export-menu-item:active {
+  background: #e9ecef;
+}
+
+.export-item-icon {
+  color: #6c757d;
+  flex-shrink: 0;
+}
+
+.export-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .export-menu {
+    background: #2d3748;
+    border-color: #4a5568;
+  }
+
+  .export-menu-item:hover {
+    background: #3d4a5c;
+  }
+
+  .export-item-icon {
+    color: #a0aec0;
+  }
+
+  .export-item-label {
+    color: #000000;
+  }
+}

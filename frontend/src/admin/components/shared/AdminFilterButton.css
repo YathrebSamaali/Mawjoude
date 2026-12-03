@@ -1,0 +1,79 @@
+/* src/admin/components/ui/AdminFilterButton.css */
+/* Standardized Filter Button for Admin Toolbar */
+
+.admin-filter-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 40px;
+  white-space: nowrap;
+}
+
+.admin-filter-button:hover:not(.disabled) {
+  border-color: #f7971e;
+  color: #f7971e;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.admin-filter-button.active {
+  border-color: #f7971e;
+  background: #fff5eb;
+  color: #f7971e;
+}
+
+.admin-filter-button.active:hover {
+  background: #ffe4c4;
+}
+
+.admin-filter-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-filter-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(247, 151, 30, 0.2);
+}
+
+.admin-filter-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: #f7971e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-filter-button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .admin-filter-button span:not(.admin-filter-badge) {
+    display: none;
+  }
+  
+  .admin-filter-button {
+    padding: 8px;
+  }
+}

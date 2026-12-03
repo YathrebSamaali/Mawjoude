@@ -1,0 +1,204 @@
+/* src/admin/styles/admin-responsive.css */
+
+/* ============================================
+   RESPONSIVE - ADMIN
+   ============================================ */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    width: 0;
+    transform: translateX(-100%);
+  }
+  
+  .admin-sidebar.open {
+    width: var(--sidebar-width);
+    transform: translateX(0);
+  }
+  
+  .admin-main {
+    margin-left: 0 !important;
+  }
+}
+
+/* Tablettes petites */
+@media (max-width: 768px) {
+  /* Layout */
+  .admin-content {
+    padding: var(--spacing-4);
+  }
+  
+  .admin-topbar {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+  
+  .admin-topbar .admin-search {
+    display: none;
+  }
+  
+  .admin-menu-btn {
+    display: block !important;
+  }
+  
+  /* Cards */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  /* Tables */
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  .table th,
+  .table td {
+    padding: 8px 12px;
+    font-size: var(--font-size-sm);
+  }
+  
+  /* Pagination */
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  /* Forms */
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Dashboard */
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .analytics-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 480px) {
+  .admin-content {
+    padding: var(--spacing-3);
+  }
+  
+  .admin-topbar {
+    padding: var(--spacing-2) var(--spacing-3);
+    flex-wrap: wrap;
+  }
+  
+  .admin-topbar-left {
+    flex: 1;
+  }
+  
+  .admin-topbar-right {
+    gap: var(--spacing-2);
+  }
+  
+  .admin-profile .profile-info {
+    display: none;
+  }
+  
+  .admin-profile .profile-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  
+  .admin-card {
+    padding: var(--spacing-4);
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .stat-card {
+    padding: var(--spacing-3);
+  }
+  
+  .stat-value {
+    font-size: var(--font-size-2xl) !important;
+  }
+  
+  .table th,
+  .table td {
+    padding: 6px 10px;
+    font-size: var(--font-size-xs);
+  }
+  
+  /* Hide some columns on mobile */
+  .hide-mobile {
+    display: none !important;
+  }
+  
+  /* Pagination */
+  .pagination-btn {
+    padding: 4px 10px;
+    font-size: var(--font-size-xs);
+  }
+  
+  .pagination-info {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+  
+  .pagination-info span {
+    min-width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  
+  /* Buttons */
+  .btn {
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+  }
+  
+  .btn-lg {
+    padding: 10px 20px;
+  }
+  
+  /* Forms */
+  .form-control {
+    padding: 8px 12px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Large screens */
+@media (min-width: 1440px) {
+  .admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-8);
+  }
+}
+
+/* Print */
+@media print {
+  .admin-sidebar,
+  .admin-topbar,
+  .no-print {
+    display: none !important;
+  }
+  
+  .admin-main {
+    margin-left: 0 !important;
+  }
+  
+  .admin-content {
+    padding: 0 !important;
+  }
+  
+  .admin-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid var(--gray-300) !important;
+  }
+}
